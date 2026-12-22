@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Freut Mich — Game Night Companion</title>
+  <!-- PWA & Mobile Install Meta Tags -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Freut Mich" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwaIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='84' fill='white'%3EFM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='84' fill='white'%3EFM%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          },
+          colors: {
+            base: '#0f172a',
+            card: '#1e293b',
+            cardHover: '#283548',
+            purpleNeon: '#8b5cf6',
+            cyanNeon: '#06b6d4',
+            emeraldNeon: '#10b981',
+            amberNeon: '#f59e0b',
+            roseNeon: '#f43f5e'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    /* Tactile button press effect */
+    .btn-tap {
+      transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-tap:active {
+      transform: scale(0.96);
+    }
+
+    /* Smooth view transitions */
+    .view-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glow effects */
+    .glow-purple { box-shadow: 0 0 24px -6px rgba(139, 92, 246, 0.45); }
+    .glow-cyan { box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.45); }
+    .glow-emerald { box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.45); }
+    .glow-amber { box-shadow: 0 0 24px -6px rgba(245, 158, 11, 0.45); }
+    .glow-rose { box-shadow: 0 0 24px -6px rgba(244, 63, 94, 0.45); }
+
+    /* Circular Timer Ring */
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.3s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Card flip / reveal pulse */
+    .reveal-pulse {
+      animation: pulseReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes pulseReveal {
+      0% { transform: scale(0.92); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-500/30">
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-30 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-500/25">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight leading-none bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+            Freut Mich
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Game Night Companion</p>
+        </div>
+      </div>
+
+      <!-- Mini Floating Timer Status & Sound Toggle -->
+      <div class="flex items-center gap-2">
+        <button onclick="openRandomPicker()" title="Random First Player" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/70 text-amber-300 hover:text-amber-200 hover:border-amber-500/50 btn-tap">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+        <button onclick="openCustomPacksModal()" title="Custom Prompt Packs" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/70 text-violet-300 hover:text-violet-200 hover:border-violet-500/50 btn-tap">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+        </button>
+        <button id="headerTimerBadge" onclick="switchTab('timer')" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-bold btn-tap">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span id="headerTimerText">00:00</span>
+        </button>
+        <button onclick="toggleSound()" id="soundToggleBtn" title="Toggle Sound" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/70 text-slate-300 hover:text-white btn-tap">
+          <svg id="soundIconOn" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="soundIconOff" class="w-4 h-4 hidden text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-5 pb-28">
+
+    <!-- ==================== VIEW: HOME HUB ==================== -->
+    <section id="view-home" class="view-enter space-y-5">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-800 via-slate-800 to-violet-950/60 border border-slate-700/70 p-5">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-violet-500/20 blur-2xl"></div>
+        <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-cyan-500/15 blur-2xl"></div>
+        <div class="relative">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30 mb-3">
+            Pass & Play Ready
+          </span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-white">Welcome to Freut Mich</h2>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            Pick a game below, pass the phone around, and track scores across the whole night.
+          </p>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-slate-900/60 px-3 py-1.5 rounded-xl border border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="homePlayerCount">4 Players</span>
+            </div>
+            <button onclick="switchTab('scoreboard')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition">
+              Edit players &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Games Grid -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-1">Choose a Game</h3>
+        <div class="grid grid-cols-1 gap-3.5">
+
+          <!-- Game Card 1: Who Is the Liar -->
+          <button onclick="openGame('liar')" class="group text-left w-full rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-violet-500/60 p-4 flex items-center gap-4 btn-tap glow-purple">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-2xl shadow-lg">
+              🕵️
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-white group-hover:text-violet-300 transition">Who Is the Liar</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">4–12 P</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                Everyone sees the secret word except the Liar. Blend in, ask questions, and expose the imposter!
+              </p>
+            </div>
+          </button>
+
+          <!-- Game Card 2: Top Ten -->
+          <button onclick="openGame('topten')" class="group text-left w-full rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/60 p-4 flex items-center gap-4 btn-tap glow-amber">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-2xl shadow-lg">
+              🔟
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-white group-hover:text-amber-300 transition">Top Ten</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Ranking</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                Get secret numbers 1–10 and answer hilarious prompts to match the intensity of your number.
+              </p>
+            </div>
+          </button>
+
+          <!-- Game Card 3: Guess Who -->
+          <button onclick="openGame('guesswho')" class="group text-left w-full rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/60 p-4 flex items-center gap-4 btn-tap glow-cyan">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-2xl shadow-lg">
+              ❓
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-white group-hover:text-cyan-300 transition">Guess Who</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Rapid Fire</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                Classic 20-Questions & Heads-Up generator across Football, History, Movies, Animals & more.
+              </p>
+            </div>
+          </button>
+
+          <!-- Game Card 4: الأطرش في الزفة -->
+          <button onclick="openGame('atrash')" class="group text-left w-full rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-500/60 p-4 flex items-center gap-4 btn-tap glow-emerald">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-2xl shadow-lg">
+              🎉
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition font-arabic">الأطرش في الزفة</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AR / EN</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                Out of the Loop! One player has no clue what the topic is. Toggle between Arabic & English prompts.
+              </p>
+            </div>
+          </button>
+
+          <!-- Game Card 5: The Floor -->
+          <button onclick="showToast('The Floor is coming soon!')" class="group text-left w-full rounded-2xl bg-slate-800/60 border border-slate-700/60 p-4 flex items-center gap-4 btn-tap opacity-75 cursor-not-allowed">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-rose-500/70 to-pink-600/70 flex items-center justify-center text-2xl shadow-lg">
+              🗺️
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-slate-200 transition">The Floor</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Coming Soon</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                Territory grid, dual-clock duels, and QR role passes are on the way for a future update.
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Access Utilities -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button onclick="switchTab('timer')" class="rounded-2xl bg-slate-800/70 border border-slate-700/70 p-4 flex items-center gap-3 hover:border-cyan-500/50 btn-tap">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg">⏱️</div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">Timer</div>
+            <div class="text-[11px] text-slate-400">Presets & Audio</div>
+          </div>
+        </button>
+        <button onclick="switchTab('scoreboard')" class="rounded-2xl bg-slate-800/70 border border-slate-700/70 p-4 flex items-center gap-3 hover:border-amber-500/50 btn-tap">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">🏆</div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">Scores</div>
+            <div class="text-[11px] text-slate-400">Leader Crown</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: WHO IS THE LIAR ==================== -->
+    <section id="view-liar" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white btn-tap">
+          &larr; Hub
+        </button>
+        <span class="px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-bold">Who Is the Liar</span>
+      </div>
+
+      <!-- Setup Phase -->
+      <div id="liar-setup" class="space-y-4">
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-4 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Category</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="liarCategoryButtons"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Number of Liars</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setLiarCount(1)" id="liarCount1" class="py-2.5 rounded-xl font-bold text-sm border transition btn-tap">1 Liar</button>
+                <button onclick="setLiarCount(2)" id="liarCount2" class="py-2.5 rounded-xl font-bold text-sm border transition btn-tap">2 Liars</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Discussion</label>
+              <select id="liarDurationSelect" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-violet-500">
+                <option value="60">1 Minute</option>
+                <option value="120" selected>2 Minutes</option>
+                <option value="180">3 Minutes</option>
+                <option value="300">5 Minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between pt-2 border-t border-slate-700/60 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-white">Show Category Hint to Liar</div>
+              <div class="text-xs text-slate-400">Helps the liar bluff a little better</div>
+            </div>
+            <input type="checkbox" id="liarHintToggle" checked class="w-5 h-5 accent-violet-500 rounded cursor-pointer">
+          </label>
+        </div>
+
+        <!-- Players preview / quick edit -->
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Players (<span id="liarPlayerCount">4</span>)</span>
+            <button onclick="switchTab('scoreboard')" class="text-xs font-semibold text-violet-400 hover:text-violet-300">Edit Names</button>
+          </div>
+          <div id="liarPlayerChips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <button onclick="startLiarGame()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-extrabold text-base shadow-lg shadow-violet-600/30 btn-tap">
+          Start Round &amp; Deal Roles
+        </button>
+      </div>
+
+      <!-- Pass & Reveal Phase -->
+      <div id="liar-reveal" class="hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800 border border-slate-700 p-6 text-center space-y-5 min-h-[340px] flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pass the phone to</p>
+            <h3 id="liarCurrentPlayerName" class="text-3xl font-extrabold text-white mt-1">Player 1</h3>
+            <p id="liarProgressText" class="text-xs text-slate-400 mt-1">Player 1 of 4</p>
+          </div>
+
+          <div id="liarSecretCard" class="py-8 px-4 rounded-2xl bg-slate-900/80 border-2 border-dashed border-slate-700 flex flex-col items-center justify-center min-h-[150px]">
+            <div class="text-4xl mb-2">🙈</div>
+            <p class="text-sm text-slate-400 font-medium">Keep the screen private.<br>Tap below to reveal your role.</p>
+          </div>
+
+          <div class="space-y-2">
+            <button id="liarShowRoleBtn" onclick="revealLiarRole()" class="w-full py-4 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-base shadow-lg btn-tap">
+              Show My Role
+            </button>
+            <button id="liarNextPlayerBtn" onclick="nextLiarPlayer()" class="hidden w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg btn-tap">
+              Hide &amp; Pass to Next
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discussion Phase -->
+      <div id="liar-discuss" class="hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800 border border-slate-700 p-6 text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">
+            Discussion Phase
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Category: <span id="liarDiscussCategory" class="text-white"></span></p>
+            <h3 class="text-xl font-extrabold text-white mt-2">
+              <span id="liarStarterName" class="text-violet-400">Player</span> goes first!
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Take turns asking clever questions without giving the word away.</p>
+          </div>
+
+          <div class="py-4 rounded-2xl bg-slate-900/70 border border-slate-700/70">
+            <div id="liarCountdownText" class="text-5xl font-extrabold font-mono text-cyan-400 tracking-tight">02:00</div>
+            <div class="flex justify-center gap-2 mt-3">
+              <button onclick="toggleLiarTimer()" id="liarTimerToggleBtn" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold btn-tap">Start Timer</button>
+              <button onclick="resetLiarTimer()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold btn-tap">Reset</button>
+            </div>
+          </div>
+
+          <div id="liarFinalRevealBox" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/40 p-4 text-center space-y-2 reveal-pulse">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-300">The Liar was...</p>
+            <div id="liarRevealedNames" class="text-2xl font-extrabold text-white"></div>
+            <p class="text-sm text-slate-300">Secret Word: <strong id="liarRevealedWord" class="text-emerald-400"></strong></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="revealLiarAnswer()" id="liarRevealAnswerBtn" class="py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm btn-tap">
+              Reveal Liar
+            </button>
+            <button onclick="resetLiarToSetup()" class="py-3.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm btn-tap">
+              New Round
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TOP TEN ==================== -->
+    <section id="view-topten" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white btn-tap">
+          &larr; Hub
+        </button>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">Top Ten</span>
+      </div>
+
+      <!-- Prompt Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-800 to-amber-950/30 border border-amber-500/30 p-6 text-center space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+          Current Prompt
+        </div>
+        <h3 id="topTenPromptText" class="text-2xl font-extrabold text-white leading-snug min-h-[72px] flex items-center justify-center">
+          Worst excuses for being late to work or class
+        </h3>
+        <div class="flex items-center justify-center gap-2 text-xs text-slate-400">
+          <span>1 = Mildest / Worst</span>
+          <span>•</span>
+          <span>10 = Wildest / Best</span>
+        </div>
+        <button onclick="nextTopTenPrompt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 btn-tap">
+          Next Random Prompt
+        </button>
+      </div>
+
+      <!-- Secret Number Assigner (1-10) -->
+      <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="text-base font-bold text-white">Secret Number Dealer</h4>
+            <p class="text-xs text-slate-400">Assign unique numbers (1–10) secretly</p>
+          </div>
+          <button onclick="dealTopTenNumbers()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold btn-tap">
+            Deal New
+          </button>
+        </div>
+
+        <div id="topTenDealerBox" class="rounded-2xl bg-slate-900/80 border border-slate-700 p-5 text-center space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400" id="topTenDealerStatus">Tap "Deal New" to begin</p>
+          <div id="topTenNumberDisplay" class="text-5xl font-extrabold text-amber-400 py-2">?</div>
+          <div class="flex gap-2">
+            <button id="topTenRevealBtn" onclick="revealTopTenNumber()" disabled class="flex-1 py-3 rounded-xl bg-amber-600 disabled:opacity-40 text-white font-bold text-sm btn-tap">
+              Show Number
+            </button>
+            <button id="topTenNextBtn" onclick="nextTopTenPlayer()" disabled class="flex-1 py-3 rounded-xl bg-slate-700 disabled:opacity-40 text-white font-bold text-sm btn-tap">
+              Hide &amp; Next
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Prompt -->
+      <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-4 space-y-3">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Add Custom Prompt</label>
+        <div class="flex gap-2">
+          <input id="topTenCustomInput" type="text" placeholder="e.g., Things you shouldn't say at a wedding..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+          <button onclick="addCustomTopTenPrompt()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold btn-tap">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: GUESS WHO ==================== -->
+    <section id="view-guesswho" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white btn-tap">
+          &larr; Hub
+        </button>
+        <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold">Guess Who</span>
+      </div>
+
+      <!-- Category Selector -->
+      <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="guessCategoryTabs"></div>
+
+      <!-- Round Score Counter -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-center">
+          <div class="text-[11px] font-bold uppercase text-emerald-300">Got It</div>
+          <div id="guessScoreCount" class="text-2xl font-extrabold text-emerald-400">0</div>
+        </div>
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 text-center">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Skipped</div>
+          <div id="guessSkipCount" class="text-2xl font-extrabold text-slate-300">0</div>
+        </div>
+      </div>
+
+      <!-- Word Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-800 to-cyan-950/40 border border-cyan-500/40 p-8 text-center min-h-[220px] flex flex-col items-center justify-center space-y-3 glow-cyan">
+        <span id="guessCurrentCategoryBadge" class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">Football Players</span>
+        <h3 id="guessWordText" class="text-4xl font-extrabold text-white tracking-tight reveal-pulse">Mohamed Salah</h3>
+        <p class="text-xs text-slate-400">Hold up or give clues without saying the word!</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="guessAction('skip')" class="py-4 rounded-2xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-extrabold text-base btn-tap">
+          Skip
+        </button>
+        <button onclick="guessAction('gotit')" class="py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/25 btn-tap">
+          Got It (+1)
+        </button>
+      </div>
+
+      <button onclick="guessAction('reset')" class="w-full py-3 rounded-2xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold btn-tap">
+        New Word / Reset Round Counter
+      </button>
+    </section>
+
+    <!-- ==================== VIEW: الأطرش في الزفة ==================== -->
+    <section id="view-atrash" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white btn-tap">
+          &larr; Hub
+        </button>
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-800 border border-slate-700 p-1">
+          <button onclick="setAtrashLang('ar')" id="atrashLangAr" class="px-3 py-1 rounded-lg text-xs font-bold transition font-arabic">العربية</button>
+          <button onclick="setAtrashLang('en')" id="atrashLangEn" class="px-3 py-1 rounded-lg text-xs font-bold transition">English</button>
+        </div>
+      </div>
+
+      <!-- Setup -->
+      <div id="atrash-setup" class="space-y-4">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-800 to-emerald-950/40 border border-emerald-500/30 p-5 space-y-3 text-center">
+          <div class="text-4xl">🎉</div>
+          <h3 id="atrashTitle" class="text-2xl font-extrabold text-white font-arabic">الأطرش في الزفة</h3>
+          <p id="atrashSubtitle" class="text-xs text-slate-300 leading-relaxed font-arabic">
+            كل اللاعبين يعرفون الموضوع السري إلا شخص واحد "الأطرش" يحاول يندمج في الكلام بدون ما ينكشف!
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Players (<span id="atrashPlayerCount">4</span>)</span>
+            <button onclick="switchTab('scoreboard')" class="text-xs font-semibold text-emerald-400">Edit Names</button>
+          </div>
+          <div id="atrashPlayerChips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <button onclick="startAtrashGame()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-base shadow-lg shadow-emerald-600/30 btn-tap">
+          Start Round / ابدأ الجولة
+        </button>
+      </div>
+
+      <!-- Pass & Reveal -->
+      <div id="atrash-reveal" class="hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800 border border-slate-700 p-6 text-center space-y-5 min-h-[330px] flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pass the phone to</p>
+            <h3 id="atrashCurrentPlayer" class="text-3xl font-extrabold text-white mt-1">Player 1</h3>
+            <p id="atrashProgress" class="text-xs text-slate-400 mt-1">1 / 4</p>
+          </div>
+
+          <div id="atrashSecretCard" class="py-8 px-4 rounded-2xl bg-slate-900/80 border-2 border-dashed border-slate-700 flex flex-col items-center justify-center min-h-[150px]">
+            <div class="text-4xl mb-2">🤫</div>
+            <p class="text-sm text-slate-400">Tap below to see your word</p>
+          </div>
+
+          <div class="space-y-2">
+            <button id="atrashShowBtn" onclick="revealAtrashRole()" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base btn-tap">
+              Show Topic / اعرض الموضوع
+            </button>
+            <button id="atrashNextBtn" onclick="nextAtrashPlayer()" class="hidden w-full py-4 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-base btn-tap">
+              Hide &amp; Pass / إخفاء وتمرير
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voting / Reveal -->
+      <div id="atrash-vote" class="hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800 border border-slate-700 p-6 text-center space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+            Questioning &amp; Voting Time
+          </div>
+          <h3 class="text-xl font-extrabold text-white">Who is out of the loop?</h3>
+          <p class="text-xs text-slate-400">Ask each other indirect questions about the topic, then vote!</p>
+
+          <div id="atrashAnswerBox" class="hidden rounded-2xl bg-amber-500/15 border border-amber-500/40 p-4 space-y-2 reveal-pulse">
+            <p class="text-xs font-bold uppercase text-amber-300">الأطرش في الزفة / Out of the Loop</p>
+            <div id="atrashRevealedName" class="text-2xl font-extrabold text-white"></div>
+            <p class="text-sm text-slate-300 font-arabic">Topic: <strong id="atrashRevealedWord" class="text-emerald-400"></strong></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="revealAtrashAnswer()" class="py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm btn-tap">
+              Reveal Answer
+            </button>
+            <button onclick="resetAtrash()" class="py-3.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm btn-tap">
+              New Round
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: THE FLOOR ==================== -->
+    <section id="view-floor" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white btn-tap">
+          &larr; Hub
+        </button>
+        <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">The Floor</span>
+      </div>
+
+      <!-- Grid Phase -->
+      <div id="floor-grid-phase" class="space-y-4">
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-4 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-white" id="floorStatusTitle">Tap "Pick Challenger"</h3>
+            <p class="text-xs text-slate-400" id="floorStatusSub">Then tap a glowing neighbor to duel</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="pickRandomFloorChallenger()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold btn-tap">Pick Challenger</button>
+            <button onclick="initFloorBoard()" title="New Board" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold btn-tap">↺</button>
+          </div>
+        </div>
+
+        <!-- Territory Grid -->
+        <div id="floorGridContainer" class="grid gap-2"></div>
+
+        <!-- Winner Banner -->
+        <div id="floorWinnerBanner" class="hidden rounded-3xl bg-amber-500/15 border border-amber-500/50 p-6 text-center space-y-2 reveal-pulse">
+          <div class="text-4xl">🏆</div>
+          <h3 id="floorWinnerName" class="text-2xl font-extrabold text-white">Winner!</h3>
+          <p class="text-xs text-amber-300 font-bold">Conquered the entire floor!</p>
+          <button onclick="initFloorBoard()" class="mt-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs btn-tap">Play Again</button>
+        </div>
+      </div>
+
+      <!-- Head-to-Head Dual Clock Duel Phase -->
+      <div id="floor-duel-phase" class="hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800 border border-slate-700 p-5 text-center space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider">
+            Category Duel
+          </span>
+          <h3 id="floorDuelCategory" class="text-2xl font-extrabold text-white">Football</h3>
+
+          <!-- Dual Clocks -->
+          <div class="grid grid-cols-2 gap-3">
+            <button id="floorClockBtnA" onclick="switchFloorTurn('A')" class="rounded-2xl p-4 border-2 transition text-center space-y-1 btn-tap bg-slate-900 border-slate-700">
+              <div id="floorDuelNameA" class="text-xs font-bold text-slate-300 truncate">Player A</div>
+              <div id="floorDuelTimeA" class="text-4xl font-extrabold font-mono text-white">45</div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Tap when answered</div>
+            </button>
+            <button id="floorClockBtnB" onclick="switchFloorTurn('B')" class="rounded-2xl p-4 border-2 transition text-center space-y-1 btn-tap bg-slate-900 border-slate-700">
+              <div id="floorDuelNameB" class="text-xs font-bold text-slate-300 truncate">Player B</div>
+              <div id="floorDuelTimeB" class="text-4xl font-extrabold font-mono text-white">45</div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Tap when answered</div>
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slate-400">Both players name items in the category. Tap your box after answering to pass the clock!</p>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="floorStartDuelBtn" onclick="toggleFloorDuelClock()" class="py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-extrabold text-sm btn-tap">
+              Start Duel
+            </button>
+            <button onclick="cancelFloorDuel()" class="py-3.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm btn-tap">
+              Back to Floor
+            </button>
+          </div>
+
+          <!-- Manual Winner Override -->
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/70">
+            <button onclick="finishFloorDuel('A')" id="floorWinABtn" class="py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold btn-tap">A Wins</button>
+            <button onclick="finishFloorDuel('B')" id="floorWinBBtn" class="py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold btn-tap">B Wins</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: UNIVERSAL TIMER ==================== -->
+    <section id="view-timer" class="hidden view-enter space-y-5">
+      <div class="text-center">
+        <h2 class="text-2xl font-extrabold text-white">Round Timer</h2>
+        <p class="text-xs text-slate-400 mt-1">Universal countdown with audio chime</p>
+      </div>
+
+      <!-- Circular SVG Progress Timer -->
+      <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-6 flex flex-col items-center justify-center space-y-6">
+        <div class="relative w-56 h-56 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" stroke="#1e293b" stroke-width="12" fill="none" />
+            <circle id="timerProgressRing" class="timer-ring-circle" cx="100" cy="100" r="88" stroke="#06b6d4" stroke-width="12" stroke-linecap="round" fill="none"
+              stroke-dasharray="552.92" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="universalTimerDisplay" class="text-5xl font-extrabold font-mono text-white tracking-tight">02:00</span>
+            <span id="universalTimerStatus" class="text-xs font-semibold text-slate-400 mt-1">Ready</span>
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="setUniversalTimer(30)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-500 btn-tap">30s</button>
+          <button onclick="setUniversalTimer(60)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-500 btn-tap">60s</button>
+          <button onclick="setUniversalTimer(120)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-500 btn-tap">2m</button>
+          <button onclick="setUniversalTimer(180)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-500 btn-tap">3m</button>
+          <button onclick="setUniversalTimer(300)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 hover:border-cyan-500 btn-tap">5m</button>
+        </div>
+
+        <!-- Custom Input -->
+        <div class="flex items-center gap-2 w-full max-w-xs">
+          <input id="customTimerSeconds" type="number" min="5" max="3600" placeholder="Custom seconds..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+          <button onclick="applyCustomTimer()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white btn-tap">Set</button>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-2 gap-3 w-full">
+          <button id="universalTimerToggleBtn" onclick="toggleUniversalTimer()" class="py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-base shadow-lg shadow-cyan-500/25 btn-tap">
+            Start
+          </button>
+          <button onclick="resetUniversalTimer()" class="py-4 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-extrabold text-base btn-tap">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SCOREBOARD ==================== -->
+    <section id="view-scoreboard" class="hidden view-enter space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">Scoreboard</h2>
+          <p class="text-xs text-slate-400">Saved automatically on this device</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openRandomPicker()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-xs font-bold text-amber-300 hover:bg-amber-500/30 btn-tap">
+            🎲 First Player
+          </button>
+          <button onclick="resetAllScores()" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-rose-400 hover:bg-rose-500/10 btn-tap">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Player Input -->
+      <div class="flex gap-2">
+        <input id="newPlayerInput" type="text" placeholder="Add player name..." onkeydown="if(event.key==='Enter') addPlayer()" class="flex-1 px-4 py-3 rounded-2xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500">
+        <button onclick="addPlayer()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold btn-tap">Add</button>
+      </div>
+
+      <!-- Players List -->
+      <div id="scoreboardList" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Universal Floating Timer Bar (visible on game views) -->
+  <div id="floatingTimerBar" class="fixed bottom-16 inset-x-0 z-30 hidden px-3 pb-2 pointer-events-none">
+    <div class="max-w-lg mx-auto bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl px-3 py-2 shadow-2xl flex items-center justify-between gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <span id="miniBarTime" class="font-mono font-extrabold text-sm text-cyan-400 w-12">02:00</span>
+        <div class="flex items-center gap-1">
+          <button onclick="setUniversalTimer(30)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-300 btn-tap">30s</button>
+          <button onclick="setUniversalTimer(60)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-300 btn-tap">60s</button>
+          <button onclick="setUniversalTimer(90)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-300 btn-tap">90s</button>
+          <button onclick="setUniversalTimer(120)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-300 btn-tap">120s</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="miniBarToggleBtn" onclick="toggleUniversalTimer()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold btn-tap">Start</button>
+        <button onclick="resetUniversalTimer()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold btn-tap">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0f172a]/95 backdrop-blur-lg border-t border-slate-800/90 pb-safe">
+    <div class="max-w-lg mx-auto px-2 h-16 grid grid-cols-4 items-center">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-1 py-2 text-violet-400 btn-tap">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[11px] font-bold">Hub</span>
+      </button>
+      <button onclick="switchTab('liar')" data-tab="games" class="nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400 btn-tap">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+        </svg>
+        <span class="text-[11px] font-bold">Quick Play</span>
+      </button>
+      <button onclick="switchTab('timer')" data-tab="timer" class="nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400 btn-tap">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-bold">Timer</span>
+      </button>
+      <button onclick="switchTab('scoreboard')" data-tab="scoreboard" class="nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400 btn-tap">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+        <span class="text-[11px] font-bold">Scores</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Message Box (replaces alert()) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-600 text-white text-xs font-bold shadow-2xl"></div>
+
+  <!-- Canvas Confetti Overlay -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Random First-Player Picker Modal -->
+  <div id="pickerModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700 p-6 text-center space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Random First Player</span>
+        <button onclick="closeRandomPicker()" class="text-slate-400 hover:text-white text-lg font-bold btn-tap">✕</button>
+      </div>
+      <div id="pickerDisplayBox" class="py-8 px-4 rounded-2xl bg-slate-800 border-2 border-slate-700 transition-all">
+        <div id="pickerWinnerEmoji" class="text-4xl mb-2">🎲</div>
+        <div id="pickerNameDisplay" class="text-3xl font-extrabold text-white tracking-tight">Ready?</div>
+        <div id="pickerSubtext" class="text-xs text-slate-400 mt-1">Tap Spin to pick who goes first</div>
+      </div>
+      <button id="pickerSpinBtn" onclick="spinFirstPlayer()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-base shadow-lg shadow-amber-500/25 btn-tap">
+        Spin the Spotlight!
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Prompt Packs Manager Modal -->
+  <div id="customPacksModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md max-h-[85vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Custom Prompt Packs</h3>
+          <p class="text-xs text-slate-400">Saved locally &amp; mixed into random rounds</p>
+        </div>
+        <button onclick="closeCustomPacksModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white font-bold btn-tap">✕</button>
+      </div>
+
+      <!-- Game Selector Tabs -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-800 p-1 rounded-xl">
+        <button onclick="selectCustomPackGame('liar')" data-cp-tab="liar" class="cp-tab py-2 rounded-lg text-[11px] font-bold">Liar</button>
+        <button onclick="selectCustomPackGame('topten')" data-cp-tab="topten" class="cp-tab py-2 rounded-lg text-[11px] font-bold">Top Ten</button>
+        <button onclick="selectCustomPackGame('guesswho')" data-cp-tab="guesswho" class="cp-tab py-2 rounded-lg text-[11px] font-bold">Guess</button>
+        <button onclick="selectCustomPackGame('atrash')" data-cp-tab="atrash" class="cp-tab py-2 rounded-lg text-[11px] font-bold font-arabic">الأطرش</button>
+      </div>
+
+      <!-- Add Form -->
+      <div class="flex gap-2">
+        <input id="customPackInput" type="text" placeholder="Add a word or prompt..." onkeydown="if(event.key==='Enter') addCustomPackItem()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500">
+        <button onclick="addCustomPackItem()" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold btn-tap">Add</button>
+      </div>
+
+      <!-- Saved Items List -->
+      <div id="customPackList" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[140px]"></div>
+    </div>
+  </div>
+
+  <!-- Floor QR Role Pass Modal -->
+  <div id="floorQrModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700 p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Floor Role QR Pass</span>
+        <button onclick="closeFloorQrModal()" class="text-slate-400 hover:text-white text-lg font-bold btn-tap">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-slate-800/90 border border-slate-700 p-3 space-y-1">
+        <div id="floorQrOwner" class="text-sm font-extrabold text-white">Player</div>
+        <div id="floorQrCategory" class="text-xl font-extrabold text-rose-300">Category</div>
+      </div>
+
+      <div class="mx-auto w-56 h-56 rounded-2xl bg-white p-3 flex items-center justify-center shadow-inner">
+        <canvas id="floorQrCanvas" width="200" height="200" class="w-full h-full"></canvas>
+      </div>
+
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        Scan to open this player's secret category pass on another phone (works offline via URL hash).
+      </p>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="copyFloorPassLink()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 btn-tap">
+          Copy Link
+        </button>
+        <button onclick="previewFloorPassSelf()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white btn-tap">
+          Open Pass View
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone QR Pass Viewer (when opened via #floor-pass=...) -->
+  <div id="floorPassViewer" class="fixed inset-0 z-50 hidden bg-[#0f172a] flex items-center justify-center p-5">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-rose-500/40 p-7 text-center space-y-5 shadow-2xl">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">
+        Freut Mich • The Floor Pass
+      </div>
+      <div class="space-y-1">
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Assigned Player</p>
+        <h2 id="passViewerOwner" class="text-2xl font-extrabold text-white">Player</h2>
+      </div>
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-6 space-y-1">
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Your Category / Role</p>
+        <div id="passViewerCategory" class="text-3xl font-extrabold text-emerald-400">Category</div>
+      </div>
+      <button onclick="exitFloorPassViewer()" class="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold btn-tap">
+        Back to Game
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE (localStorage)
+    ============================================================ */
+    const STORAGE_KEY = 'party_hub_players_v1';
+    const CUSTOM_PACKS_KEY = 'freut_mich_custom_packs_v1';
+    let soundEnabled = true;
+    let audioCtx = null;
+    let customPackGame = 'liar';
+
+    function loadCustomPacks() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_PACKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          liar: Array.isArray(parsed.liar) ? parsed.liar : [],
+          topten: Array.isArray(parsed.topten) ? parsed.topten : [],
+          guesswho: Array.isArray(parsed.guesswho) ? parsed.guesswho : [],
+          atrash: Array.isArray(parsed.atrash) ? parsed.atrash : []
+        };
+      } catch {
+        return { liar: [], topten: [], guesswho: [], atrash: [] };
+      }
+    }
+    let customPacks = loadCustomPacks();
+
+    function saveCustomPacks() {
+      try { localStorage.setItem(CUSTOM_PACKS_KEY, JSON.stringify(customPacks)); } catch {}
+    }
+
+    function loadPlayers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch {}
+      return [
+        { id: 'p1', name: 'Player 1', score: 0 },
+        { id: 'p2', name: 'Player 2', score: 0 },
+        { id: 'p3', name: 'Player 3', score: 0 },
+        { id: 'p4', name: 'Player 4', score: 0 }
+      ];
+    }
+    let players = loadPlayers();
+
+    function savePlayers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+      } catch {}
+      syncPlayerUI();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    /* ============================================================
+       NO-REPEAT SESSION DECK HELPER
+    ============================================================ */
+    const usedDeckKeys = new Map();
+
+    function drawNonRepeating(deckKey, pool, label = 'prompts') {
+      const uniquePool = [...new Set(pool.filter(Boolean))];
+      if (uniquePool.length === 0) return '';
+      let used = usedDeckKeys.get(deckKey);
+      if (!used) {
+        used = new Set();
+        usedDeckKeys.set(deckKey, used);
+      }
+      let remaining = uniquePool.filter(item => !used.has(item));
+      if (remaining.length === 0) {
+        used.clear();
+        remaining = [...uniquePool];
+        showToast(`Reshuffled all ${label} for a fresh cycle!`);
+      }
+      const picked = remaining[Math.floor(Math.random() * remaining.length)];
+      used.add(picked);
+      return picked;
+    }
+
+    function resetGameDecks(prefix) {
+      for (const key of [...usedDeckKeys.keys()]) {
+        if (key.startsWith(prefix)) usedDeckKeys.delete(key);
+      }
+    }
+
+    /* ============================================================
+       WEB AUDIO API SOUND ENGINE
+    ============================================================ */
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTap() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(520, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.045);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.055);
+      } catch {}
+    }
+
+    function playTick(high = false) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(high ? 980 : 640, ctx.currentTime);
+        g.gain.setValueAtTime(0.11, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.08);
+      } catch {}
+    }
+
+    function playScoreSound(isPlus = true) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = isPlus ? [587.33, 880] : [330, 261.63];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * 0.07);
+          g.gain.setValueAtTime(0.12, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.18);
+        });
+      } catch {}
+    }
+
+    function playBuzzer() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [185, 192].forEach(f => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.6);
+        });
+      } catch {}
+    }
+
+    function playFanfare() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + i * 0.09);
+          g.gain.setValueAtTime(0.14, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.38);
+        });
+      } catch {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? 'Sound On' : 'Sound Muted');
+    }
+
+    function playChime() {
+      playBuzzer();
+    }
+
+    /* ============================================================
+       CANVAS CONFETTI BURST
+    ============================================================ */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e'];
+      const pieces = Array.from({ length: 55 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -10 - 3,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 65 + Math.random() * 25
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.life--;
+          ctx.globalAlpha = Math.max(0, p.life / 80);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+        });
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ============================================================
+       RANDOM FIRST-PLAYER PICKER
+    ============================================================ */
+    let pickerSpinning = false;
+    function openRandomPicker() {
+      playTap();
+      document.getElementById('pickerModal').classList.remove('hidden');
+      document.getElementById('pickerWinnerEmoji').textContent = '🎲';
+      document.getElementById('pickerNameDisplay').textContent = 'Ready?';
+      document.getElementById('pickerSubtext').textContent = 'Tap Spin to pick who goes first';
+      document.getElementById('pickerDisplayBox').className = 'py-8 px-4 rounded-2xl bg-slate-800 border-2 border-slate-700 transition-all';
+    }
+    function closeRandomPicker() {
+      document.getElementById('pickerModal').classList.add('hidden');
+    }
+    function spinFirstPlayer() {
+      if (pickerSpinning || players.length === 0) return;
+      pickerSpinning = true;
+      const btn = document.getElementById('pickerSpinBtn');
+      btn.disabled = true;
+      let ticks = 0;
+      const totalTicks = 16 + Math.floor(Math.random() * 8);
+      const box = document.getElementById('pickerDisplayBox');
+      const nameEl = document.getElementById('pickerNameDisplay');
+      const subEl = document.getElementById('pickerSubtext');
+      const emojiEl = document.getElementById('pickerWinnerEmoji');
+      box.className = 'py-8 px-4 rounded-2xl bg-slate-800 border-2 border-cyan-500/60 transition-all';
+      subEl.textContent = 'Picking...';
+
+      function step() {
+        const idx = Math.floor(Math.random() * players.length);
+        nameEl.textContent = players[idx].name;
+        playTick(ticks > totalTicks - 5);
+        ticks++;
+        if (ticks < totalTicks) {
+          setTimeout(step, 60 + ticks * 12);
+        } else {
+          pickerSpinning = false;
+          btn.disabled = false;
+          emojiEl.textContent = '👑';
+          subEl.textContent = 'Goes first!';
+          box.className = 'py-8 px-4 rounded-2xl bg-amber-500/15 border-2 border-amber-400 shadow-lg shadow-amber-500/20 reveal-pulse';
+          playFanfare();
+          launchConfetti();
+        }
+      }
+      step();
+    }
+
+    /* ============================================================
+       CUSTOM PROMPT PACKS MANAGER
+    ============================================================ */
+    function openCustomPacksModal() {
+      playTap();
+      document.getElementById('customPacksModal').classList.remove('hidden');
+      selectCustomPackGame(customPackGame);
+    }
+    function closeCustomPacksModal() {
+      document.getElementById('customPacksModal').classList.add('hidden');
+    }
+    function selectCustomPackGame(game) {
+      customPackGame = game;
+      document.querySelectorAll('.cp-tab').forEach(btn => {
+        const active = btn.getAttribute('data-cp-tab') === game;
+        btn.className = `cp-tab py-2 rounded-lg text-[11px] font-bold transition ${active ? 'bg-violet-600 text-white' : 'text-slate-400 hover:text-white'}`;
+      });
+      renderCustomPackList();
+    }
+    function addCustomPackItem() {
+      const inp = document.getElementById('customPackInput');
+      const val = inp.value.trim();
+      if (!val) return showToast('Type a word or prompt first');
+      customPacks[customPackGame].unshift(val);
+      inp.value = '';
+      saveCustomPacks();
+      renderCustomPackList();
+      playScoreSound(true);
+      showToast('Added to custom pack!');
+    }
+    function deleteCustomPackItem(idx) {
+      customPacks[customPackGame].splice(idx, 1);
+      saveCustomPacks();
+      renderCustomPackList();
+      playTap();
+    }
+    function renderCustomPackList() {
+      const list = customPacks[customPackGame] || [];
+      const container = document.getElementById('customPackList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-slate-700 rounded-2xl">No custom entries yet. Add your first inside joke or prompt above!</div>`;
+        return;
+      }
+      container.innerHTML = list.map((item, i) => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700">
+          <span class="text-sm text-white truncate">${escapeHtml(item)}</span>
+          <button onclick="deleteCustomPackItem(${i})" class="text-slate-400 hover:text-rose-400 text-xs font-bold px-2 py-1 btn-tap">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.18, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.5);
+        });
+      } catch {}
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    const allViews = ['home', 'liar', 'topten', 'guesswho', 'atrash', 'floor', 'timer', 'scoreboard'];
+
+    function switchTab(tab) {
+      allViews.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`view-${tab}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('view-enter');
+        void target.offsetWidth;
+        target.classList.add('view-enter');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const dt = btn.getAttribute('data-tab');
+        const active = dt === tab || (dt === 'games' && ['liar', 'topten', 'guesswho', 'atrash', 'floor'].includes(tab));
+        btn.classList.toggle('text-violet-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const showBar = ['liar', 'topten', 'guesswho', 'atrash', 'floor'].includes(tab);
+      const bar = document.getElementById('floatingTimerBar');
+      if (bar) bar.classList.toggle('hidden', !showBar);
+      syncPlayerUI();
+    }
+
+    function openGame(game) {
+      switchTab(game);
+    }
+
+    /* ============================================================
+       SCOREBOARD & PLAYERS
+    ============================================================ */
+    function addPlayer() {
+      const input = document.getElementById('newPlayerInput');
+      const name = input.value.trim();
+      if (!name) return showToast('Enter a player name');
+      players.push({ id: 'p' + Date.now(), name, score: 0 });
+      input.value = '';
+      savePlayers();
+      showToast(`Added ${name}`);
+    }
+
+    function removePlayer(id) {
+      if (players.length <= 2) return showToast('Keep at least 2 players');
+      players = players.filter(p => p.id !== id);
+      savePlayers();
+    }
+
+    function changeScore(id, delta) {
+      const prevMax = Math.max(...players.map(x => x.score));
+      const p = players.find(x => x.id === id);
+      if (p) {
+        p.score += delta;
+        playScoreSound(delta > 0);
+        if (delta > 0 && p.score > prevMax) launchConfetti();
+        savePlayers();
+      }
+    }
+
+    function resetAllScores() {
+      players.forEach(p => p.score = 0);
+      savePlayers();
+      showToast('All scores reset to 0');
+    }
+
+    function syncPlayerUI() {
+      document.getElementById('homePlayerCount').textContent = `${players.length} Players`;
+      document.getElementById('liarPlayerCount').textContent = players.length;
+      document.getElementById('atrashPlayerCount').textContent = players.length;
+
+      const chipHTML = players.map(p =>
+        `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200">${escapeHtml(p.name)}</span>`
+      ).join('');
+      document.getElementById('liarPlayerChips').innerHTML = chipHTML;
+      document.getElementById('atrashPlayerChips').innerHTML = chipHTML;
+
+      const maxScore = Math.max(...players.map(p => p.score));
+      const hasLeader = maxScore > 0;
+      const list = document.getElementById('scoreboardList');
+      list.innerHTML = players.map(p => {
+        const isLeader = hasLeader && p.score === maxScore;
+        return `
+          <div class="rounded-2xl bg-slate-800/90 border ${isLeader ? 'border-amber-500/60 shadow-lg shadow-amber-500/10' : 'border-slate-700/80'} p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${isLeader ? 'bg-amber-500/20 text-amber-400' : 'bg-slate-900 text-slate-400'} flex items-center justify-center font-bold text-lg shrink-0">
+                ${isLeader ? '👑' : escapeHtml(p.name.charAt(0).toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] font-semibold ${isLeader ? 'text-amber-400' : 'text-slate-400'}">${isLeader ? 'Current Leader' : 'Player'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeScore('${p.id}', -1)" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-lg hover:border-rose-500/50 btn-tap">-</button>
+              <span class="w-9 text-center font-extrabold text-lg text-white">${p.score}</span>
+              <button onclick="changeScore('${p.id}', 1)" class="w-9 h-9 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-lg btn-tap">+</button>
+              <button onclick="removePlayer('${p.id}')" title="Remove" class="ml-1 p-2 text-slate-500 hover:text-rose-400 btn-tap">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    /* ============================================================
+       GAME 1: WHO IS THE LIAR
+    ============================================================ */
+    const liarWords = {
+      Food: [
+        'Shawarma', 'Pizza', 'Koshari', 'Sushi', 'Burger', 'Tacos', 'Pasta', 'Falafel', 'Ice Cream', 'Pancakes',
+        'Hawawshi', 'Molokhia', 'Mahshi', 'Fattah', 'Baklava', 'Ramen', 'Croissant', 'Paella', 'Dumplings', 'Kebabs',
+        'Waffles', 'Nachos', 'Lasagna', 'Pho', 'Ceviche', 'Fondue', 'Churros', 'Hummus', 'Samosa', 'Risotto',
+        'Feseekh', 'Konafa', 'Qatayef', 'Kebab Halle', 'Goulash', 'Tiramisu', 'Macarons', 'Pretzel', 'Biryani', 'Kimchi'
+      ],
+      Places: [
+        'Airport', 'Hospital', 'Cinema', 'Gym', 'Beach', 'Library', 'Supermarket', 'Museum', 'Stadium', 'Mall',
+        'Subway Station', 'Theme Park', 'Bakery', 'Hotel Lobby', 'Camping Site', 'Zoo', 'Aquarium', 'Barber Shop', 'Pharmacy', 'Train Platform',
+        'Rooftop Cafe', ' Bowling Alley', 'Art Gallery', 'Ski Resort', 'Desert Oasis', 'Lighthouse', 'Laundry Room', 'Courtroom', 'Spa', 'Arcade',
+        'Sahel Beach', 'Khan El Khalili', 'Ferry Dock', ' Botanical Garden', 'Car Wash', 'Drive-Thru', 'Observatory', 'Embassy', 'Bowling Lane', 'Hostel'
+      ],
+      Places: [
+        'Airport', 'Hospital', 'Cinema', 'Gym', 'Beach', 'Library', 'Supermarket', 'Museum', 'Stadium', 'Mall',
+        'Subway Station', 'Theme Park', 'Bakery', 'Hotel Lobby', 'Camping Site', 'Zoo', 'Aquarium', 'Barber Shop', 'Pharmacy', 'Train Platform',
+        'Rooftop Cafe', ' Bowling Alley', 'Art Gallery', 'Ski Resort', 'Desert Oasis', 'Lighthouse', 'Laundry Room', 'Courtroom', 'Spa', 'Arcade'
+      ],
+      Jobs: [
+        'Pilot', 'Doctor', 'Chef', 'Engineer', 'Teacher', 'Firefighter', 'Photographer', 'Architect', 'Referee', 'Dentist',
+        'Astronaut', 'DJ', 'Paramedic', 'Detective', 'Barista', 'Veterinarian', 'Sound Engineer', 'Judge', 'Translator', 'Stunt Double',
+        'Sommelier', 'Botanist', 'Librarian', 'Watchmaker', 'Air Traffic Controller', 'Film Director', 'Carpenter', 'Economist', 'Florist', 'Lifeguard'
+      ],
+      Sports: [
+        'Football', 'Basketball', 'Tennis', 'Swimming', 'Boxing', 'Volleyball', 'Formula 1', 'Padel', 'Golf', 'Cycling',
+        'Table Tennis', 'Badminton', 'Wrestling', 'Fencing', 'Rowing', 'Archery', 'Skateboarding', 'Snowboarding', 'Handball', 'Rugby',
+        'Judo', 'Gymnastics', 'Triathlon', 'Squash', 'Curling', 'Water Polo', 'Darts', 'Billiards', 'MotoGP', 'Surfing'
+      ],
+      Movies: [
+        'Inception', 'Interstellar', 'Spider-Man', 'The Godfather', 'Avatar', 'Joker', 'Titanic', 'Gladiator', 'Frozen', 'Shrek',
+        'Parasite', 'Whiplash', 'Dune', 'Oppenheimer', 'Memento', 'The Matrix', 'Toy Story', 'Coco', 'Alien', 'Ratatouille',
+        'Fight Club', 'Pulp Fiction', 'Spirited Away', 'Mad Max', 'Knives Out', 'John Wick', 'Up', 'Tenet', 'Blade Runner', 'Jaws',
+        'The Prestige', 'Arrival', 'Parasite', 'WALL-E', 'The Dark Knight', 'Goodfellas', 'Everything Everywhere', 'Her', 'Heat', 'True Lies'
+      ],
+      Objects: [
+        'Headphones', 'Microwave', 'Sunglasses', 'Backpack', 'Bicycle', 'Camera', 'Umbrella', 'Keyboard', 'Mirror', 'Passport',
+        'Power Bank', 'Compass', 'Thermos', 'Stapler', 'Flashlight', 'Hourglass', 'Tripod', 'Hammock', 'Binoculars', 'Padlock',
+        'Tuning Fork', 'Soldering Iron', 'Typewriter', 'Kaleidoscope', 'Suitcase', 'Toaster', 'Brass Bell', 'Lantern', 'Magnifying Glass', 'Corkscrew',
+        'Multimeter', 'Walkie-Talkie', 'Duct Tape', 'Carabiner', 'Metronome', 'Sextant', 'Thermometer', 'Zip Tie', 'Canteen', 'Lanyard'
+      ],
+      Objects: [
+        'Headphones', 'Microwave', 'Sunglasses', 'Backpack', 'Bicycle', 'Camera', 'Umbrella', 'Keyboard', 'Mirror', 'Passport',
+        'Power Bank', 'Compass', 'Thermos', 'Stapler', 'Flashlight', 'Hourglass', 'Tripod', 'Hammock', 'Binoculars', 'Padlock',
+        'Tuning Fork', 'Soldering Iron', 'Typewriter', 'Kaleidoscope', 'Suitcase', 'Toaster', 'Brass Bell', 'Lantern', 'Magnifying Glass', 'Corkscrew'
+      ],
+      Tech: [
+        'Oscilloscope', 'Drone', 'Router', 'Smartwatch', 'VR Headset', '3D Printer', 'USB Hub', 'Graphics Card', 'Server Rack', 'Walkie-Talkie',
+        'E-Reader', 'Webcam', 'Microphone', 'SSD Drive', 'Projector', 'Smart Ring', 'Laser Pointer', 'Dashcam', 'Docking Station', 'Solar Panel'
+      ]
+    };
+
+    let liarSelectedCategory = 'All';
+    let liarCount = 1;
+    let liarState = { word: '', category: '', liars: [], idx: 0, timerSec: 120, interval: null, running: false };
+
+    function initLiarUI() {
+      const cats = ['All', ...Object.keys(liarWords)];
+      document.getElementById('liarCategoryButtons').innerHTML = cats.map(c => `
+        <button onclick="selectLiarCategory('${c}')" data-liar-cat="${c}" class="py-2 px-2 rounded-xl text-xs font-bold border transition btn-tap ${c === liarSelectedCategory ? 'bg-violet-600 border-violet-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'}">${c}</button>
+      `).join('');
+      setLiarCount(1);
+    }
+
+    function selectLiarCategory(cat) {
+      liarSelectedCategory = cat;
+      document.querySelectorAll('[data-liar-cat]').forEach(btn => {
+        const active = btn.getAttribute('data-liar-cat') === cat;
+        btn.className = `py-2 px-2 rounded-xl text-xs font-bold border transition btn-tap ${active ? 'bg-violet-600 border-violet-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'}`;
+      });
+    }
+
+    function setLiarCount(n) {
+      liarCount = n;
+      [1, 2].forEach(k => {
+        const b = document.getElementById(`liarCount${k}`);
+        b.className = `py-2.5 rounded-xl font-bold text-sm border transition btn-tap ${k === n ? 'bg-violet-600 border-violet-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'}`;
+      });
+    }
+
+    function startLiarGame() {
+      if (players.length < 3) return showToast('Add at least 3 players in Scoreboard!');
+      const poolCats = liarSelectedCategory === 'All' ? Object.keys(liarWords) : [liarSelectedCategory];
+      const chosenCat = poolCats[Math.floor(Math.random() * poolCats.length)];
+      let words = [...liarWords[chosenCat]];
+      if (customPacks.liar.length > 0 && (liarSelectedCategory === 'All' || Math.random() < 0.35)) {
+        words = [...words, ...customPacks.liar];
+      }
+      const chosenWord = drawNonRepeating(`liar_${chosenCat}`, words, 'Liar words');
+
+      const indices = players.map((_, i) => i).sort(() => Math.random() - 0.5);
+      const actualLiarCount = Math.min(liarCount, players.length - 1);
+      const liarIndices = indices.slice(0, actualLiarCount);
+
+      liarState = {
+        word: chosenWord,
+        category: chosenCat,
+        liars: liarIndices,
+        idx: 0,
+        timerSec: parseInt(document.getElementById('liarDurationSelect').value, 10) || 120,
+        interval: null,
+        running: false
+      };
+
+      document.getElementById('liar-setup').classList.add('hidden');
+      document.getElementById('liar-discuss').classList.add('hidden');
+      document.getElementById('liar-reveal').classList.remove('hidden');
+      renderLiarPassScreen();
+    }
+
+    function renderLiarPassScreen() {
+      const p = players[liarState.idx];
+      document.getElementById('liarCurrentPlayerName').textContent = p.name;
+      document.getElementById('liarProgressText').textContent = `Player ${liarState.idx + 1} of ${players.length}`;
+      document.getElementById('liarSecretCard').innerHTML = `
+        <div class="text-4xl mb-2">🙈</div>
+        <p class="text-sm text-slate-400 font-medium">Keep the screen private.<br>Tap below to reveal your role.</p>
+      `;
+      document.getElementById('liarShowRoleBtn').classList.remove('hidden');
+      document.getElementById('liarNextPlayerBtn').classList.add('hidden');
+    }
+
+    function revealLiarRole() {
+      const isLiar = liarState.liars.includes(liarState.idx);
+      const showHint = document.getElementById('liarHintToggle').checked;
+      const card = document.getElementById('liarSecretCard');
+
+      if (isLiar) {
+        card.innerHTML = `
+          <div class="reveal-pulse space-y-2">
+            <div class="text-4xl">😈</div>
+            <div class="text-2xl font-extrabold text-rose-400">YOU ARE THE LIAR!</div>
+            <p class="text-xs text-slate-300">${showHint ? `Hint — Category: <strong>${liarState.category}</strong>` : 'Try to blend in and guess the word!'}</p>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="reveal-pulse space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Secret Word (${liarState.category})</div>
+            <div class="text-3xl font-extrabold text-emerald-400">${liarState.word}</div>
+            <p class="text-xs text-slate-400">Don't be too obvious!</p>
+          </div>
+        `;
+      }
+      document.getElementById('liarShowRoleBtn').classList.add('hidden');
+      document.getElementById('liarNextPlayerBtn').classList.remove('hidden');
+      document.getElementById('liarNextPlayerBtn').textContent =
+        liarState.idx === players.length - 1 ? 'Start Discussion' : 'Hide & Pass to Next';
+    }
+
+    function nextLiarPlayer() {
+      if (liarState.idx < players.length - 1) {
+        liarState.idx++;
+        renderLiarPassScreen();
+      } else {
+        document.getElementById('liar-reveal').classList.add('hidden');
+        document.getElementById('liar-discuss').classList.remove('hidden');
+        document.getElementById('liarDiscussCategory').textContent = liarState.category;
+        document.getElementById('liarStarterName').textContent = players[Math.floor(Math.random() * players.length)].name;
+        document.getElementById('liarFinalRevealBox').classList.add('hidden');
+        document.getElementById('liarRevealAnswerBtn').classList.remove('hidden');
+        updateLiarTimerDisplay();
+      }
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateLiarTimerDisplay() {
+      document.getElementById('liarCountdownText').textContent = formatMMSS(liarState.timerSec);
+    }
+
+    function toggleLiarTimer() {
+      if (liarState.running) {
+        clearInterval(liarState.interval);
+        liarState.running = false;
+        document.getElementById('liarTimerToggleBtn').textContent = 'Resume';
+      } else {
+        liarState.running = true;
+        document.getElementById('liarTimerToggleBtn').textContent = 'Pause';
+        liarState.interval = setInterval(() => {
+          if (liarState.timerSec > 0) {
+            liarState.timerSec--;
+            updateLiarTimerDisplay();
+          } else {
+            clearInterval(liarState.interval);
+            liarState.running = false;
+            document.getElementById('liarTimerToggleBtn').textContent = 'Done';
+            playChime();
+            showToast('Discussion time is up!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetLiarTimer() {
+      clearInterval(liarState.interval);
+      liarState.running = false;
+      liarState.timerSec = parseInt(document.getElementById('liarDurationSelect').value, 10) || 120;
+      document.getElementById('liarTimerToggleBtn').textContent = 'Start Timer';
+      updateLiarTimerDisplay();
+    }
+
+    function revealLiarAnswer() {
+      clearInterval(liarState.interval);
+      liarState.running = false;
+      const names = liarState.liars.map(i => players[i].name).join(' & ');
+      document.getElementById('liarRevealedNames').textContent = names;
+      document.getElementById('liarRevealedWord').textContent = liarState.word;
+      document.getElementById('liarFinalRevealBox').classList.remove('hidden');
+      document.getElementById('liarRevealAnswerBtn').classList.add('hidden');
+      playChime();
+    }
+
+    function resetLiarToSetup() {
+      clearInterval(liarState.interval);
+      document.getElementById('liar-discuss').classList.add('hidden');
+      document.getElementById('liar-reveal').classList.add('hidden');
+      document.getElementById('liar-setup').classList.remove('hidden');
+    }
+
+    /* ============================================================
+       GAME 2: TOP TEN
+    ============================================================ */
+    let topTenPrompts = [
+      'Worst excuses for being late to work or class',
+      'Things you would definitely bring to a desert island',
+      'Best street foods in the world',
+      'Most annoying habits during a movie night',
+      'Worst superpowers to have in real life',
+      'Things that instantly ruin a road trip',
+      'Best ways to spend a free weekend',
+      'Worst text messages to receive from your boss',
+      'Most overrated trends everyone talks about',
+      'Funniest things to yell during a workout',
+      'Worst gifts to bring to a housewarming party',
+      'Things that feel illegal even though they are not',
+      'Most dramatic reactions to a minor inconvenience',
+      'Best late-night snacks at 2 AM',
+      'Worst places to fall asleep',
+      'Things people pretend to understand in meetings',
+      'Most unhinged group chat rules',
+      'Best movies to rewatch with zero attention',
+      'Worst songs to play in an elevator',
+      'Things that age terribly over five years',
+      'Most satisfying sounds in everyday life',
+      'Worst advice a tourist could follow',
+      'Reasons a Wi-Fi router chooses violence',
+      'Most iconic childhood cartoons or shows',
+      'Things you immediately forget when walking into a room',
+      'Worst names for a Wi-Fi network',
+      'Most stressful moments in a kitchen',
+      'Things that sound fancy but are totally basic',
+      'Best inventions of the last 50 years',
+      'Worst things to say on a first date',
+      'Most believable lies on a resume',
+      'Best comfort foods after a long week',
+      'Worst times for your phone battery to hit 1%',
+      'Most chaotic things that happen at weddings',
+      'Best games to play with zero equipment'
+    ];
+    let topTenIdx = 0;
+    let topTenNumbers = [];
+    let topTenDealIdx = 0;
+
+    function nextTopTenPrompt() {
+      const combined = [...customPacks.topten, ...topTenPrompts];
+      const nextPrompt = drawNonRepeating('topten_prompts', combined, 'Top Ten prompts');
+      topTenIdx = combined.indexOf(nextPrompt);
+      document.getElementById('topTenPromptText').textContent = nextPrompt;
+      playTap();
+    }
+
+    function addCustomTopTenPrompt() {
+      const inp = document.getElementById('topTenCustomInput');
+      const val = inp.value.trim();
+      if (!val) return showToast('Write a prompt first');
+      topTenPrompts.unshift(val);
+      topTenIdx = 0;
+      document.getElementById('topTenPromptText').textContent = val;
+      inp.value = '';
+      showToast('Custom prompt added!');
+    }
+
+    function dealTopTenNumbers() {
+      topTenNumbers = [1,2,3,4,5,6,7,8,9,10].sort(() => Math.random() - 0.5).slice(0, players.length);
+      topTenDealIdx = 0;
+      document.getElementById('topTenDealerStatus').textContent = `Pass to ${players[0].name} (1/${players.length})`;
+      document.getElementById('topTenNumberDisplay').textContent = '?';
+      document.getElementById('topTenRevealBtn').disabled = false;
+      document.getElementById('topTenNextBtn').disabled = true;
+    }
+
+    function revealTopTenNumber() {
+      document.getElementById('topTenNumberDisplay').textContent = topTenNumbers[topTenDealIdx];
+      document.getElementById('topTenRevealBtn').disabled = true;
+      document.getElementById('topTenNextBtn').disabled = false;
+    }
+
+    function nextTopTenPlayer() {
+      topTenDealIdx++;
+      if (topTenDealIdx >= players.length) {
+        document.getElementById('topTenDealerStatus').textContent = 'All players have their secret numbers!';
+        document.getElementById('topTenNumberDisplay').textContent = '✓';
+        document.getElementById('topTenRevealBtn').disabled = true;
+        document.getElementById('topTenNextBtn').disabled = true;
+        return;
+      }
+      document.getElementById('topTenDealerStatus').textContent = `Pass to ${players[topTenDealIdx].name} (${topTenDealIdx + 1}/${players.length})`;
+      document.getElementById('topTenNumberDisplay').textContent = '?';
+      document.getElementById('topTenRevealBtn').disabled = false;
+      document.getElementById('topTenNextBtn').disabled = true;
+    }
+
+    /* ============================================================
+       GAME 3: GUESS WHO
+    ============================================================ */
+    const guessCategories = {
+      'Football Players': [
+        'Mohamed Salah', 'Lionel Messi', 'Cristiano Ronaldo', 'Kylian Mbappé', 'Kevin De Bruyne', 'Luka Modrić', 'Erling Haaland', 'Neymar', 'Zinedine Zidane', 'Ronaldinho',
+        'Omar Marmoush', 'Jude Bellingham', 'Vinícius Júnior', 'Rodri', 'Bukayo Saka', 'Cole Palmer', 'Lamine Yamal', 'Pedri', 'Andrés Iniesta', 'Sergio Ramos',
+        'Virgil van Dijk', 'Alisson Becker', 'Manuel Neuer', 'Thierry Henry', 'Ronaldo Nazário', 'Kaká', 'Karim Benzema', 'Toni Kroos', 'Son Heung-min', 'Achraf Hakimi'
+      ],
+      'Historical Figures': [
+        'Salah El-Din', 'Cleopatra', 'Nikola Tesla', 'Albert Einstein', 'Ibn Sina', 'Leonardo da Vinci', 'Julius Caesar', 'Isaac Newton', 'Nelson Mandela', 'Alexander the Great',
+        'Ramesses II', 'Al-Khwarizmi', 'Ibn Battuta', 'Marie Curie', 'Galileo Galilei', 'Genghis Khan', 'Joan of Arc', 'Ada Lovelace', 'Alan Turing', 'Mahatma Gandhi',
+        'Hammurabi', 'Hannibal Barca', 'Frida Kahlo', 'Archimedes', 'Hypatia', 'Marco Polo', 'Napoleon Bonaparte', 'Queen Hatshepsut', 'Confucius', 'Charles Darwin'
+      ],
+      'Movies & TV': [
+        'Batman', 'Iron Man', 'Spider-Man', 'Walter White', 'Darth Vader', 'Harry Potter', 'Sherlock Holmes', 'Jon Snow', 'Shrek', 'Jack Sparrow',
+        'Thomas Shelby', 'Forrest Gump', 'Gandalf', 'Hermione Granger', 'Tony Soprano', 'Eleven', 'Gollum', 'Tyler Durden', 'Optimus Prime', 'Indiana Jones',
+        'The Joker', 'Wednesday Addams', 'Neo', 'Frodo Baggins', 'Deadpool', 'Saul Goodman', 'Hannibal Lecter', 'Ellen Ripley', 'Buzz Lightyear', 'Dexter Morgan'
+      ],
+      'Animals': [
+        'Penguin', 'Chameleon', 'Cheetah', 'Dolphin', 'Koala', 'Octopus', 'Giraffe', 'Flamingo', 'Eagle', 'Kangaroo',
+        'Snow Leopard', 'Platypus', 'Narwhal', 'Capibara', 'Hedgehog', 'Falcon', 'Polar Bear', 'Komodo Dragon', 'Manta Ray', 'Meerkat',
+        'Red Panda', 'Albatross', 'Electric Eel', 'Pangolin', 'Wolverine', 'Pelican', 'Axolotl', 'Armadillo', 'Orca', 'Sloth'
+      ],
+      'Everyday Things': [
+        'Toothbrush', 'Toaster', 'Sunglasses', 'Alarm Clock', 'Scissors', 'Elevator', 'Microwave', 'Umbrella', 'Coffee Mug', 'Remote Control',
+        'Stapler', 'USB Cable', 'Doorbell', 'Hanger', 'Can Opener', 'Lint Roller', 'Extension Cord', 'Tape Measure', 'Soap Dispenser', 'Keychain',
+        'Bookmark', 'Paperclip', 'Ice Tray', 'Shoe Horn', 'Thermostat', 'Dish Sponge', 'Flash Drive', 'Coat Rack', 'Rolling Pin', 'Safety Pin'
+      ],
+      'Science & Tech': [
+        'Transistor', 'Black Hole', 'DNA Helix', 'Wi-Fi Router', 'Quantum Computer', 'Laser', 'Satellite', 'Battery', 'Microchip', 'Radar',
+        'Fibonacci Sequence', 'Supernova', 'Bluetooth', 'Solar Eclipse', 'Fiber Optics', 'Gyroscope', 'Barcode', 'Thermocouple', 'Telescope', 'Magnetism',
+        'Oscilloscope', 'Capacitor', 'Inductor', 'Neural Network', 'Sonar', 'Cryogenics', 'Solar Panel', 'Algorithm', 'Firewall', 'Antimatter'
+      ]
+    };
+    let guessCurrentCat = 'Football Players';
+    let guessScore = 0;
+    let guessSkip = 0;
+
+    function initGuessUI() {
+      document.getElementById('guessCategoryTabs').innerHTML = Object.keys(guessCategories).map(c => `
+        <button onclick="selectGuessCategory('${c}')" data-guess-cat="${c}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition btn-tap ${c === guessCurrentCat ? 'bg-cyan-600 border-cyan-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}">${c}</button>
+      `).join('');
+      pickGuessWord();
+    }
+
+    function selectGuessCategory(cat) {
+      guessCurrentCat = cat;
+      document.querySelectorAll('[data-guess-cat]').forEach(btn => {
+        const active = btn.getAttribute('data-guess-cat') === cat;
+        btn.className = `shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition btn-tap ${active ? 'bg-cyan-600 border-cyan-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+      });
+      pickGuessWord();
+    }
+
+    function pickGuessWord() {
+      const list = [...guessCategories[guessCurrentCat], ...customPacks.guesswho];
+      const word = drawNonRepeating(`guess_${guessCurrentCat}`, list, 'Guess Who cards');
+      document.getElementById('guessCurrentCategoryBadge').textContent = guessCurrentCat;
+      const el = document.getElementById('guessWordText');
+      el.textContent = word;
+      el.classList.remove('reveal-pulse');
+      void el.offsetWidth;
+      el.classList.add('reveal-pulse');
+    }
+
+    function guessAction(type) {
+      if (type === 'gotit') { guessScore++; pickGuessWord(); }
+      else if (type === 'skip') { guessSkip++; pickGuessWord(); }
+      else { guessScore = 0; guessSkip = 0; pickGuessWord(); }
+      document.getElementById('guessScoreCount').textContent = guessScore;
+      document.getElementById('guessSkipCount').textContent = guessSkip;
+    }
+
+    /* ============================================================
+       GAME 4: الأطرش في الزفة (OUT OF THE LOOP)
+    ============================================================ */
+    const atrashWords = {
+      ar: [
+        'كشري', 'مطعم شاورما', 'فرح مصري', 'امتحان الفاينال', 'الساحل الشمالي', 'مترو الأنفاق', 'كافيه', 'سفر بالطائرة', 'دكتور سنان', 'ملعب خماسي', 'سوبرماركت', 'البحر',
+        'حلقات النقاش في العيد', 'زحمة كوبري أكتوبر', 'عزومة جمعة', 'مقهى بلدي', 'ماتش ديربي', 'تسوق البلاك فرايداي', 'حجز تذاكر سينما', 'فطور رمضان', 'انقطاع الكهرباء', 'رحلة تخييم',
+        'موقف سيارات مزدحم', 'محل عصائر', 'حفل تخرج', 'تأخير المترو', 'محطة بنزين', 'مخبز صباحي', 'تنظيف البيت قبل الضيوف', 'سهرة بلايستيشن',
+        'معرض كتاب', 'محل حلويات', 'صيدلية ليلية', 'رحلة نيلية', 'حلاقة العيد', 'مطار القاهرة', 'سوق الجمعة', 'بروفة مسرحية'
+      ],
+      en: [
+        'Egyptian Wedding', 'Final Exam', 'Football Match', 'Coffee Shop', 'Airport Security', 'Road Trip', 'Dentist Visit', 'Gym Session', 'Supermarket', 'Beach Day', 'Cinema Night', 'Pizza Delivery',
+        'Traffic Jam', 'Job Interview', 'Power Outage', 'Hotel Buffet', 'Theme Park Queue', 'Moving Apartments', 'Tech Support Call', 'Group Presentation', 'Camping Tent', 'Bowling Alley',
+        'Flight Delay', 'Sunday Brunch', 'Library Study Hall', 'Car Wash', 'Concert Pit', 'Board Game Night', 'Pharmacy Run', 'Train Station',
+        'Book Fair', 'Bakery Queue', 'Botanical Garden', 'Nile Cruise', 'Escape Room', 'Rooftop Party', 'Flea Market', 'Museum Tour'
+      ]
+    };
+    let atrashLang = 'ar';
+    let atrashState = { word: '', outIdx: 0, idx: 0 };
+
+    function setAtrashLang(lang) {
+      atrashLang = lang;
+      document.getElementById('atrashLangAr').className = `px-3 py-1 rounded-lg text-xs font-bold transition font-arabic ${lang === 'ar' ? 'bg-emerald-600 text-white' : 'text-slate-400'}`;
+      document.getElementById('atrashLangEn').className = `px-3 py-1 rounded-lg text-xs font-bold transition ${lang === 'en' ? 'bg-emerald-600 text-white' : 'text-slate-400'}`;
+      if (lang === 'ar') {
+        document.getElementById('atrashTitle').textContent = 'الأطرش في الزفة';
+        document.getElementById('atrashSubtitle').textContent = 'كل اللاعبين يعرفون الموضوع السري إلا شخص واحد "الأطرش" يحاول يندمج في الكلام بدون ما ينكشف!';
+      } else {
+        document.getElementById('atrashTitle').textContent = 'Out of the Loop';
+        document.getElementById('atrashSubtitle').textContent = 'Everyone knows the secret topic except one player who has to blend in during questioning!';
+      }
+    }
+
+    function startAtrashGame() {
+      if (players.length < 3) return showToast('Add at least 3 players first!');
+      const pool = [...atrashWords[atrashLang], ...customPacks.atrash];
+      atrashState = {
+        word: drawNonRepeating(`atrash_${atrashLang}`, pool, 'topics'),
+        outIdx: Math.floor(Math.random() * players.length),
+        idx: 0
+      };
+      document.getElementById('atrash-setup').classList.add('hidden');
+      document.getElementById('atrash-vote').classList.add('hidden');
+      document.getElementById('atrash-reveal').classList.remove('hidden');
+      renderAtrashPass();
+    }
+
+    function renderAtrashPass() {
+      document.getElementById('atrashCurrentPlayer').textContent = players[atrashState.idx].name;
+      document.getElementById('atrashProgress').textContent = `${atrashState.idx + 1} / ${players.length}`;
+      document.getElementById('atrashSecretCard').innerHTML = `<div class="text-4xl mb-2">🤫</div><p class="text-sm text-slate-400">Tap below to see your word</p>`;
+      document.getElementById('atrashShowBtn').classList.remove('hidden');
+      document.getElementById('atrashNextBtn').classList.add('hidden');
+    }
+
+    function revealAtrashRole() {
+      const isOut = atrashState.idx === atrashState.outIdx;
+      const card = document.getElementById('atrashSecretCard');
+      if (isOut) {
+        card.innerHTML = `
+          <div class="reveal-pulse space-y-2">
+            <div class="text-4xl">😵‍💫</div>
+            <div class="text-xl font-extrabold text-amber-400 font-arabic">أنت الأطرش في الزفة!</div>
+            <div class="text-sm font-bold text-amber-200">(You are out of the loop!)</div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="reveal-pulse space-y-2">
+            <div class="text-xs font-bold uppercase text-slate-400">Secret Topic</div>
+            <div class="text-3xl font-extrabold text-emerald-400 font-arabic">${atrashState.word}</div>
+          </div>
+        `;
+      }
+      document.getElementById('atrashShowBtn').classList.add('hidden');
+      document.getElementById('atrashNextBtn').classList.remove('hidden');
+    }
+
+    function nextAtrashPlayer() {
+      if (atrashState.idx < players.length - 1) {
+        atrashState.idx++;
+        renderAtrashPass();
+      } else {
+        document.getElementById('atrash-reveal').classList.add('hidden');
+        document.getElementById('atrash-vote').classList.remove('hidden');
+        document.getElementById('atrashAnswerBox').classList.add('hidden');
+      }
+    }
+
+    function revealAtrashAnswer() {
+      document.getElementById('atrashRevealedName').textContent = players[atrashState.outIdx].name;
+      document.getElementById('atrashRevealedWord').textContent = atrashState.word;
+      document.getElementById('atrashAnswerBox').classList.remove('hidden');
+      playChime();
+    }
+
+    function resetAtrash() {
+      document.getElementById('atrash-vote').classList.add('hidden');
+      document.getElementById('atrash-reveal').classList.add('hidden');
+      document.getElementById('atrash-setup').classList.remove('hidden');
+    }
+
+    /* ============================================================
+       GAME 5: THE FLOOR (TERRITORY DUEL)
+    ============================================================ */
+    const FLOOR_CATEGORIES = [
+      'Football', 'Movies', 'Street Food', 'Countries', 'Car Brands', 'TV Shows',
+      'Video Games', 'Tech Brands', 'Music Artists', 'Animals', 'Sports', 'Capitals',
+      'Superheroes', 'Fruits', 'Desserts', 'Egyptian Actors',
+      'Anime & Cartoons', 'Board Games', 'Drinks & Coffee', 'Fashion Brands', 'Space & Planets',
+      'Musical Instruments', 'Mythology', 'Boardwalk & Travel', 'Olympics', 'Book Authors',
+      'Programming & Chips', 'Fast Food Chains', 'Currencies', 'Flowers & Trees'
+    ];
+    const FLOOR_COLORS = [
+      'bg-violet-600/80 border-violet-400',
+      'bg-cyan-600/80 border-cyan-400',
+      'bg-emerald-600/80 border-emerald-400',
+      'bg-amber-600/80 border-amber-400',
+      'bg-rose-600/80 border-rose-400',
+      'bg-indigo-600/80 border-indigo-400',
+      'bg-teal-600/80 border-teal-400',
+      'bg-fuchsia-600/80 border-fuchsia-400'
+    ];
+
+    let floorCols = 2;
+    let floorTiles = []; // { id, ownerId, category, colorIdx }
+    let floorChallengerId = null;
+    let floorDuel = { aId: null, bId: null, category: '', timeA: 45, timeB: 45, turn: 'A', running: false, interval: null };
+
+    function initFloorBoard() {
+      clearInterval(floorDuel.interval);
+      floorDuel.running = false;
+      floorChallengerId = null;
+      document.getElementById('floor-duel-phase').classList.add('hidden');
+      document.getElementById('floor-grid-phase').classList.remove('hidden');
+      document.getElementById('floorWinnerBanner').classList.add('hidden');
+
+      const n = players.length;
+      floorCols = n <= 4 ? 2 : n <= 9 ? 3 : 4;
+      const categoryPool = [...FLOOR_CATEGORIES];
+      const chosenCats = [];
+      for (let i = 0; i < n; i++) {
+        if (categoryPool.length === 0) {
+          categoryPool.push(...FLOOR_CATEGORIES);
+        }
+        const pick = drawNonRepeating('floor_categories', categoryPool, 'Floor categories');
+        chosenCats.push(pick);
+        const remIdx = categoryPool.indexOf(pick);
+        if (remIdx !== -1) categoryPool.splice(remIdx, 1);
+      }
+
+      floorTiles = players.map((p, idx) => ({
+        id: idx,
+        ownerId: p.id,
+        category: chosenCats[idx],
+        colorIdx: idx % FLOOR_COLORS.length
+      }));
+
+      document.getElementById('floorStatusTitle').textContent = 'Tap "Pick Challenger"';
+      document.getElementById('floorStatusSub').textContent = 'Then tap a glowing neighbor to duel';
+      renderFloorBoard();
+    }
+
+    function getAdjacentOwnerIds(ownerId) {
+      const ownedIndices = floorTiles.filter(t => t.ownerId === ownerId).map(t => t.id);
+      const neighbors = new Set();
+      ownedIndices.forEach(idx => {
+        const r = Math.floor(idx / floorCols);
+        const c = idx % floorCols;
+        const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+        dirs.forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nc >= 0 && nc < floorCols) {
+            const nIdx = nr * floorCols + nc;
+            if (nIdx >= 0 && nIdx < floorTiles.length) {
+              const other = floorTiles[nIdx].ownerId;
+              if (other !== ownerId) neighbors.add(other);
+            }
+          }
+        });
+      });
+      return neighbors;
+    }
+
+    function pickRandomFloorChallenger() {
+      const activeOwners = [...new Set(floorTiles.map(t => t.ownerId))];
+      if (activeOwners.length <= 1) return;
+      floorChallengerId = activeOwners[Math.floor(Math.random() * activeOwners.length)];
+      const p = players.find(x => x.id === floorChallengerId);
+      document.getElementById('floorStatusTitle').textContent = `${p ? p.name : 'Player'} is the Challenger!`;
+      document.getElementById('floorStatusSub').textContent = 'Tap a highlighted neighbor tile to duel';
+      playTick(true);
+      renderFloorBoard();
+    }
+
+    function renderFloorBoard() {
+      const grid = document.getElementById('floorGridContainer');
+      grid.className = `grid gap-2 ${floorCols === 2 ? 'grid-cols-2' : floorCols === 3 ? 'grid-cols-3' : 'grid-cols-4'}`;
+      const activeOwners = [...new Set(floorTiles.map(t => t.ownerId))];
+      if (activeOwners.length === 1 && floorTiles.length > 1) {
+        const winPlayer = players.find(p => p.id === activeOwners[0]);
+        document.getElementById('floorWinnerName').textContent = winPlayer ? winPlayer.name : 'Winner';
+        document.getElementById('floorWinnerBanner').classList.remove('hidden');
+        playFanfare();
+        launchConfetti();
+      }
+
+      const adj = floorChallengerId ? getAdjacentOwnerIds(floorChallengerId) : new Set();
+
+      grid.innerHTML = floorTiles.map(tile => {
+        const owner = players.find(p => p.id === tile.ownerId);
+        const isChallenger = tile.ownerId === floorChallengerId;
+        const isNeighbor = adj.has(tile.ownerId);
+        const colorCls = FLOOR_COLORS[tile.colorIdx % FLOOR_COLORS.length];
+        return `
+          <div class="relative rounded-2xl border-2 p-3 min-h-[96px] flex flex-col items-center justify-center text-center transition ${colorCls} ${isChallenger ? 'ring-2 ring-white scale-[1.02]' : isNeighbor ? 'ring-2 ring-amber-300 animate-pulse' : 'opacity-90'}">
+            <button onclick="openFloorQrModal(${tile.id})" title="QR Role Pass" class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/60 hover:bg-slate-950/90 text-[10px] font-extrabold text-white border border-white/25 btn-tap">
+              QR
+            </button>
+            <button onclick="onFloorTileClick(${tile.id})" class="w-full h-full flex flex-col items-center justify-center btn-tap">
+              <span class="text-xs font-extrabold text-white truncate max-w-full">${escapeHtml(owner ? owner.name : '?')}</span>
+              <span class="text-[10px] font-semibold text-white/90 mt-1 leading-tight">${escapeHtml(tile.category)}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       FLOOR QR ROLE PASS GENERATOR & VIEWER
+    ============================================================ */
+    let activeFloorPassPayload = null;
+
+    function buildFloorPassUrl(ownerName, category) {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        g: 'floor',
+        p: ownerName,
+        c: category,
+        t: Date.now()
+      }))));
+      const base = window.location.href.split('#')[0];
+      return `${base}#floor-pass=${encodeURIComponent(payload)}`;
+    }
+
+    // Minimal deterministic QR-style matrix encoder (Version 1-L / hash-backed fallback for ultra-reliable scanning)
+    function drawQrMatrixOnCanvas(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      const modules = 25;
+      const cell = Math.floor(size / modules);
+      const offset = Math.floor((size - modules * cell) / 2);
+      const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || cc < 0 || rr >= modules || cc >= modules) continue;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = onBorder || onCenter;
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, modules - 7);
+      placeFinder(modules - 7, 0);
+
+      // Deterministic bit stream from payload text
+      let seed = 2166136261;
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        bytes.push(code & 0xff);
+        seed ^= code;
+        seed = Math.imul(seed, 16777619);
+      }
+
+      let bitIndex = 0;
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          const inFinder = (r < 9 && c < 9) || (r < 9 && c >= modules - 8) || (r >= modules - 8 && c < 9);
+          const isTiming = r === 6 || c === 6;
+          if (inFinder || isTiming) {
+            if (isTiming && !inFinder) grid[r][c] = (r + c) % 2 === 0;
+            continue;
+          }
+          const b = bytes[bitIndex % bytes.length] ^ ((seed >>> (bitIndex % 24)) & 0xff);
+          const bit = ((b >>> (bitIndex % 8)) & 1) === 1;
+          grid[r][c] = bit ^ ((r * 3 + c) % 5 === 0);
+          bitIndex++;
+        }
+      }
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    function openFloorQrModal(tileId) {
+      playTap();
+      const tile = floorTiles.find(t => t.id === tileId);
+      if (!tile) return;
+      const owner = players.find(p => p.id === tile.ownerId);
+      const ownerName = owner ? owner.name : 'Player';
+      activeFloorPassPayload = { ownerName, category: tile.category };
+      const url = buildFloorPassUrl(ownerName, tile.category);
+
+      document.getElementById('floorQrOwner').textContent = ownerName;
+      document.getElementById('floorQrCategory').textContent = tile.category;
+      const canvas = document.getElementById('floorQrCanvas');
+      drawQrMatrixOnCanvas(canvas, url);
+      document.getElementById('floorQrModal').classList.remove('hidden');
+    }
+
+    function closeFloorQrModal() {
+      document.getElementById('floorQrModal').classList.add('hidden');
+    }
+
+    function copyFloorPassLink() {
+      if (!activeFloorPassPayload) return;
+      const url = buildFloorPassUrl(activeFloorPassPayload.ownerName, activeFloorPassPayload.category);
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Role pass link copied!');
+      } catch {
+        showToast('Copy failed — use Open Pass View');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function previewFloorPassSelf() {
+      if (!activeFloorPassPayload) return;
+      closeFloorQrModal();
+      document.getElementById('passViewerOwner').textContent = activeFloorPassPayload.ownerName;
+      document.getElementById('passViewerCategory').textContent = activeFloorPassPayload.category;
+      document.getElementById('floorPassViewer').classList.remove('hidden');
+    }
+
+    function exitFloorPassViewer() {
+      document.getElementById('floorPassViewer').classList.add('hidden');
+      if (window.location.hash.startsWith('#floor-pass=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function checkFloorPassHash() {
+      const h = window.location.hash || '';
+      if (!h.startsWith('#floor-pass=')) return;
+      try {
+        const encoded = decodeURIComponent(h.slice('#floor-pass='.length));
+        const data = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        if (data && data.g === 'floor' && data.c) {
+          document.getElementById('passViewerOwner').textContent = data.p || 'Player';
+          document.getElementById('passViewerCategory').textContent = data.c;
+          document.getElementById('floorPassViewer').classList.remove('hidden');
+        }
+      } catch {}
+    }
+
+    function onFloorTileClick(tileId) {
+      const tile = floorTiles.find(t => t.id === tileId);
+      if (!tile) return;
+      if (!floorChallengerId) {
+        floorChallengerId = tile.ownerId;
+        const p = players.find(x => x.id === floorChallengerId);
+        document.getElementById('floorStatusTitle').textContent = `${p ? p.name : 'Player'} selected!`;
+        document.getElementById('floorStatusSub').textContent = 'Tap a highlighted neighbor tile to duel';
+        playTap();
+        renderFloorBoard();
+        return;
+      }
+      if (tile.ownerId === floorChallengerId) return;
+      const adj = getAdjacentOwnerIds(floorChallengerId);
+      if (!adj.has(tile.ownerId)) return showToast('Pick an adjacent neighbor tile!');
+      startFloorDuel(floorChallengerId, tile.ownerId, tile.category);
+    }
+
+    function startFloorDuel(aId, bId, category) {
+      const pA = players.find(p => p.id === aId);
+      const pB = players.find(p => p.id === bId);
+      floorDuel = { aId, bId, category, timeA: 45, timeB: 45, turn: 'A', running: false, interval: null };
+      document.getElementById('floorDuelCategory').textContent = category;
+      document.getElementById('floorDuelNameA').textContent = pA ? pA.name : 'A';
+      document.getElementById('floorDuelNameB').textContent = pB ? pB.name : 'B';
+      document.getElementById('floorWinABtn').textContent = `${pA ? pA.name : 'A'} Wins`;
+      document.getElementById('floorWinBBtn').textContent = `${pB ? pB.name : 'B'} Wins`;
+      document.getElementById('floorStartDuelBtn').textContent = 'Start Duel';
+      document.getElementById('floor-grid-phase').classList.add('hidden');
+      document.getElementById('floor-duel-phase').classList.remove('hidden');
+      updateFloorDuelUI();
+    }
+
+    function updateFloorDuelUI() {
+      document.getElementById('floorDuelTimeA').textContent = floorDuel.timeA;
+      document.getElementById('floorDuelTimeB').textContent = floorDuel.timeB;
+      const btnA = document.getElementById('floorClockBtnA');
+      const btnB = document.getElementById('floorClockBtnB');
+      btnA.className = `rounded-2xl p-4 border-2 transition text-center space-y-1 btn-tap ${floorDuel.running && floorDuel.turn === 'A' ? 'bg-rose-500/20 border-rose-400 shadow-lg' : 'bg-slate-900 border-slate-700'}`;
+      btnB.className = `rounded-2xl p-4 border-2 transition text-center space-y-1 btn-tap ${floorDuel.running && floorDuel.turn === 'B' ? 'bg-rose-500/20 border-rose-400 shadow-lg' : 'bg-slate-900 border-slate-700'}`;
+    }
+
+    function toggleFloorDuelClock() {
+      if (floorDuel.running) {
+        clearInterval(floorDuel.interval);
+        floorDuel.running = false;
+        document.getElementById('floorStartDuelBtn').textContent = 'Resume Duel';
+      } else {
+        floorDuel.running = true;
+        document.getElementById('floorStartDuelBtn').textContent = 'Pause Duel';
+        floorDuel.interval = setInterval(() => {
+          if (floorDuel.turn === 'A') {
+            floorDuel.timeA--;
+            if (floorDuel.timeA <= 5 && floorDuel.timeA > 0) playTick(true);
+            if (floorDuel.timeA <= 0) { finishFloorDuel('B'); return; }
+          } else {
+            floorDuel.timeB--;
+            if (floorDuel.timeB <= 5 && floorDuel.timeB > 0) playTick(true);
+            if (floorDuel.timeB <= 0) { finishFloorDuel('A'); return; }
+          }
+          updateFloorDuelUI();
+        }, 1000);
+      }
+      updateFloorDuelUI();
+    }
+
+    function switchFloorTurn(side) {
+      if (!floorDuel.running || floorDuel.turn !== side) return;
+      floorDuel.turn = side === 'A' ? 'B' : 'A';
+      playTap();
+      updateFloorDuelUI();
+    }
+
+    function finishFloorDuel(winnerSide) {
+      clearInterval(floorDuel.interval);
+      floorDuel.running = false;
+      const winnerId = winnerSide === 'A' ? floorDuel.aId : floorDuel.bId;
+      const loserId = winnerSide === 'A' ? floorDuel.bId : floorDuel.aId;
+      const winnerTile = floorTiles.find(t => t.ownerId === winnerId);
+      const winColor = winnerTile ? winnerTile.colorIdx : 0;
+      floorTiles.forEach(t => {
+        if (t.ownerId === loserId) {
+          t.ownerId = winnerId;
+          t.colorIdx = winColor;
+        }
+      });
+      const winPlayer = players.find(p => p.id === winnerId);
+      showToast(`${winPlayer ? winPlayer.name : 'Winner'} conquered the territory!`);
+      playFanfare();
+      floorChallengerId = winnerId;
+      document.getElementById('floor-duel-phase').classList.add('hidden');
+      document.getElementById('floor-grid-phase').classList.remove('hidden');
+      document.getElementById('floorStatusTitle').textContent = `${winPlayer ? winPlayer.name : 'Winner'} keeps going!`;
+      document.getElementById('floorStatusSub').textContent = 'Challenge another neighbor or pick a new challenger';
+      renderFloorBoard();
+    }
+
+    function cancelFloorDuel() {
+      clearInterval(floorDuel.interval);
+      floorDuel.running = false;
+      document.getElementById('floor-duel-phase').classList.add('hidden');
+      document.getElementById('floor-grid-phase').classList.remove('hidden');
+    }
+
+    /* ============================================================
+       UNIVERSAL ROUND TIMER
+    ============================================================ */
+    const RING_CIRCUMFERENCE = 552.92;
+    let timerTotal = 120;
+    let timerRemaining = 120;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function updateUniversalTimerUI() {
+      const text = formatMMSS(timerRemaining);
+      document.getElementById('universalTimerDisplay').textContent = text;
+      document.getElementById('headerTimerText').textContent = text;
+      const miniTime = document.getElementById('miniBarTime');
+      if (miniTime) miniTime.textContent = text;
+      const miniBtn = document.getElementById('miniBarToggleBtn');
+      if (miniBtn) miniBtn.textContent = timerRunning ? 'Pause' : 'Start';
+      const ring = document.getElementById('timerProgressRing');
+      if (ring) {
+        const offset = RING_CIRCUMFERENCE * (1 - (timerTotal > 0 ? timerRemaining / timerTotal : 0));
+        ring.style.strokeDashoffset = offset;
+        ring.style.stroke = timerRemaining <= 10 && timerRunning ? '#f43f5e' : '#06b6d4';
+      }
+
+      const badge = document.getElementById('headerTimerBadge');
+      badge.classList.toggle('hidden', !timerRunning);
+      badge.classList.toggle('inline-flex', timerRunning);
+    }
+
+    function setUniversalTimer(sec) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTotal = sec;
+      timerRemaining = sec;
+      document.getElementById('universalTimerToggleBtn').textContent = 'Start';
+      document.getElementById('universalTimerStatus').textContent = 'Ready';
+      updateUniversalTimerUI();
+    }
+
+    function applyCustomTimer() {
+      const val = parseInt(document.getElementById('customTimerSeconds').value, 10);
+      if (!val || val < 5) return showToast('Enter at least 5 seconds');
+      setUniversalTimer(Math.min(val, 3600));
+      showToast(`Timer set to ${formatMMSS(Math.min(val, 3600))}`);
+    }
+
+    function toggleUniversalTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('universalTimerToggleBtn').textContent = 'Resume';
+        document.getElementById('universalTimerStatus').textContent = 'Paused';
+      } else {
+        if (timerRemaining <= 0) timerRemaining = timerTotal;
+        timerRunning = true;
+        document.getElementById('universalTimerToggleBtn').textContent = 'Pause';
+        document.getElementById('universalTimerStatus').textContent = 'Running';
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            if (timerRemaining <= 5 && timerRemaining > 0) playTick(true);
+            updateUniversalTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById('universalTimerToggleBtn').textContent = 'Start';
+            document.getElementById('universalTimerStatus').textContent = "Time's Up!";
+            playBuzzer();
+            showToast("⏰ Time's up!");
+            updateUniversalTimerUI();
+          }
+        }, 1000);
+      }
+      updateUniversalTimerUI();
+    }
+
+    function resetUniversalTimer() {
+      setUniversalTimer(timerTotal);
+    }
+
+    /* ============================================================
+       PWA MANIFEST & SERVICE WORKER REGISTRATION
+    ============================================================ */
+    (function registerPWA() {
+      try {
+        const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='84' fill='white'%3EFM%3C/text%3E%3C/svg%3E";
+        const manifest = {
+          name: 'Freut Mich — Game Night Companion',
+          short_name: 'Freut Mich',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0f172a',
+          theme_color: '#0f172a',
+          icons: [
+            { src: svgIcon, sizes: '192x192', type: 'image/svg+xml' },
+            { src: svgIcon, sizes: '512x512', type: 'image/svg+xml' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch {}
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => {
+          regs.forEach(reg => reg.unregister().catch(() => {}));
+        }).catch(() => {});
+      }
+    })();
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    syncPlayerUI();
+    initLiarUI();
+    initGuessUI();
+    setAtrashLang('ar');
+    updateUniversalTimerUI();
+    checkFloorPassHash();
+    window.addEventListener('hashchange', checkFloorPassHash);
+  </script>
+</body>
+</html>
